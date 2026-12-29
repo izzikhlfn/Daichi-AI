@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Daichi AI</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+
+    <!-- Markdown -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <!-- HTML Sanitizer -->
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+
+    <!-- Syntax Highlighting -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-dark.min.css"
+    >
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="logo">D</div>
+            <span>Daichi</span>
+
+            <button class="collapse" id="collapseBtn">☰</button>
+        </div>
+
+        <button class="new-chat" id="newChat">
+            ＋ New Chat
+        </button>
+
+        <div class="menu-label">RECENT CHATS</div>
+
+        <div class="recent" id="recentChats">
+            Belum ada percakapan
+        </div>
+
+	<div class="token-panel">
+    <div class="token-heading">
+        <span>JUMLAH TOKEN</span>
+        <span class="token-status">FREE</span>
+    </div>
+
+    <div class="token-total" id="totalTokens">0</div>
+    <div class="token-caption">Total tokens digunakan</div>
+
+    <div class="token-details">
+        <div>
+            <span>Token Masuk</span>
+            <strong id="inputTokens">0</strong>
+        </div>
+
+        <div>
+            <span>Token Keluar</span>
+            <strong id="outputTokens">0</strong>
+        </div>
+    </div>
+<div class="token-limit">
+    <span>Sisa permintaan gratis hari ini</span>
+    <strong id="remainingRequests">Memuat...</strong>
+</div>
+</div>        
+
+<button class="settings-btn" id="settingsBtn">
+    <span>⚙</span>
+    <span>Pengaturan</span>
+</button>
+
+	<div class="profile">
+            <div class="avatar">D</div>
+
+            <div>
+                <strong>Daichi</strong>
+                <small>AI Assistant</small>
+            </div>
+        </div>
+
+    </aside>
+
+<!-- SETTINGS MODAL -->
+<div class="settings-overlay" id="settingsOverlay">
+    <div class="settings-modal">
+
+        <div class="settings-header">
+            <div>
+                <h2>Pengaturan</h2>
+                <p>Atur konfigurasi AI Daichi</p>
+            </div>
+
+            <button id="closeSettings">×</button>
+        </div>
+
+        <div class="settings-section">
+            <label>Model AI</label>
+            <p>Pilih model AI gratis untuk Daichi.</p>
+
+            <select id="modelSelect">
+                <option value="openrouter/free">OpenRouter Free</option>
+            </select>
+        </div>
+
+        <div class="settings-section">
+            <label>AI Providers</label>
+            <p>Status layanan AI yang digunakan Daichi.</p>
+
+            <label for="activeProviderSelect">Provider aktif</label>
+            <select id="activeProviderSelect">
+                <option value="openrouter">OpenRouter</option>
+                <option value="groq">Groq</option>
+                <option value="gemini">Google Gemini</option>
+            </select>
+            <button id="saveProvider">Simpan Provider</button>
+
+            <div id="providerStatus">
+                <p>Memuat status provider...</p>
+            </div>
+        </div>
+
+        <div class="settings-section monitoring-section">
+            <details class="monitoring-details">
+                <summary>
+                    <span>API Monitoring</span>
+                    <span class="monitoring-arrow">⌄</span>
+                </summary>
+
+                <p>Statistik penggunaan layanan AI Daichi.</p>
+
+                <div id="providerStats">
+                    <p>Memuat statistik...</p>
+                </div>
+            </details>
+        </div>
+
+        <div class="settings-footer">
+            <button id="saveModel">Simpan Pengaturan</button>
+        </div>
+
+    </div>
+</div>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <header class="topbar">
+            <span>Daichi <small>AI</small></span>
+
+            <div class="model">
+                ● OpenRouter Free
+            </div>
+        </header>
+
+
+        <!-- WELCOME SCREEN -->
+        <section class="welcome" id="welcome">
+            <h1>Daichi</h1>
+        </section>
+
+
+        <!-- CHAT MESSAGES -->
+        <section class="chat-container" id="chatContainer">
+
+            <div class="messages" id="messages"></div>
+
+        </section>
+
+
+        <!-- MESSAGE INPUT -->
+        <div class="composer">
+
+            <textarea
+                id="messageInput"
+                placeholder="Message Daichi..."
+                rows="1"
+            ></textarea>
+
+            <div class="composer-bottom">
+
+                <span class="input-hint">
+                    Daichi AI
+                </span>
+
+                <button class="send" id="sendBtn">
+                    ↑
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <footer>
+            Daichi can make mistakes. Check important information.
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- CHAT SCRIPT -->
+<script src="/static/script.js"></script>
+
+</body>
+</html>
+
